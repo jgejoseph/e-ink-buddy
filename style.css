@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: #fff; color: #000; font-family: sans-serif; }
+main { max-width: 650px; margin: 0 auto; padding: 20px 24px; }
+header, .quota-row, #modes { display: -webkit-flex; display: flex; justify-content: space-between; align-items: center; }
+header { border-bottom: 3px solid #000; padding-bottom: 10px; }
+h1 { font-size: 24px; margin: 0 8px 0 0; }
+button { border: 2px solid #000; border-radius: 4px; min-height: 44px; padding: 4px 8px; color: #000; background: #fff; font: inherit; -webkit-appearance: none; }
+button:focus { outline: 2px dashed #000; outline-offset: 2px; }
+button[aria-pressed="true"] { background: #000; color: #fff; }
+.clock { padding: 18px 0 12px; text-align: center; }
+#date { font-size: 18px; }
+#time { display: block; font: bold 48px monospace; font-size: 13vw; }
+.pet { text-align: center; padding: 12px 0 14px; }
+.antenna { width: 4px; height: 24px; position: relative; background: #000; margin: 4px auto 0; }
+.antenna:before { content: ""; position: absolute; top: -6px; left: -4px; width: 12px; height: 12px; background: #000; border-radius: 50%; }
+.robot { position: relative; margin: auto; width: 166px; height: 111px; border: 5px solid #000; border-radius: 29px; }
+.eye { position: absolute; top: 25px; width: 17px; height: 23px; border-radius: 8px; background: #000; }
+.left { left: 36px; }
+.right { right: 36px; }
+.mouth { position: absolute; width: 33px; height: 20px; left: 50%; margin-left: -16px; top: 53px; border-bottom: 5px solid #000; border-radius: 50%; }
+.blink .eye { top: 37px; height: 4px; }
+.sleep .eye { top: 31px; height: 13px; background: #fff; border-bottom: 4px solid #000; }
+.sleep .mouth { width: 15px; height: 14px; margin-left: -7px; border: 3px solid #000; top: 61px; }
+.pet p { margin: 8px 0 0; }
+.quota { border: 2px solid #000; border-radius: 8px; padding: 12px 16px; }
+h2 { margin: 0 0 10px; font-size: 18px; }
+h2 span { font-size: 13px; border: 1px solid #000; padding: 2px 5px; }
+.meter { margin: 4px 0 8px; border: 1px solid #000; height: 9px; }
+.meter:last-child { margin-bottom: 0; }
+.meter i { height: 100%; display: block; background: #000; }
+.codex { width: 72%; }
+.grok { width: 45%; }
+fieldset { margin: 10px 0 0; padding: 6px 0 0; border: 0; min-width: 0; }
+legend { padding: 0; font-weight: bold; }
+#modes button { width: 23%; }
+.foot { margin: 10px 0 0; font-size: 13px; }
+#notice { margin-left: 8px; }
+@media (min-width: 550px) { #time { font-size: 72px; } }
+@media (max-width: 330px) { main { padding: 14px 12px; } }

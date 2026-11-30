@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>E-Ink Buddy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><h1>E-Ink Buddy</h1><button id="fullscreen" type="button" hidden>全螢幕</button></header>
+    <section class="clock" aria-label="裝置日期與時間">
+      <div id="date"></div>
+      <time id="time">--:--:--</time>
+    </section>
+    <section class="pet" aria-label="電子寵物">
+      <div class="antenna" aria-hidden="true"></div>
+      <div id="robot" class="robot smile" aria-hidden="true">
+        <span class="eye left"></span><span class="eye right"></span><span class="mouth"></span>
+      </div>
+      <p id="expression">微笑</p>
+    </section>
+    <section class="quota" aria-labelledby="quota-heading">
+      <h2 id="quota-heading">AI 額度 <span>DEMO</span></h2>
+      <div class="quota-row"><strong>Codex</strong><span>剩餘 72%</span></div>
+      <div class="meter" aria-hidden="true"><i class="codex"></i></div>
+      <div class="quota-row"><strong>Grok</strong><span>剩餘 45%</span></div>
+      <div class="meter" aria-hidden="true"><i class="grok"></i></div>
+    </section>
+    <fieldset>
+      <legend>刷新模式</legend>
+      <div id="modes">
+        <button type="button" data-mode="5" aria-pressed="true">5 秒</button>
+        <button type="button" data-mode="15" aria-pressed="false">15 秒</button>
+        <button type="button" data-mode="30" aria-pressed="false">30 秒</button>
+        <button type="button" data-mode="0" aria-pressed="false">靜態</button>
+      </div>
+    </fieldset>
+    <p class="foot">V0.1 PoC <span id="notice" role="status"></span></p>
+    <noscript>請啟用 JavaScript 以顯示時間及操作刷新模式。</noscript>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
