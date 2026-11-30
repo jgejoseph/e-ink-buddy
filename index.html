@@ -9,37 +9,58 @@
 </head>
 <body>
   <main>
-    <header><h1>E-Ink Buddy</h1><button id="fullscreen" type="button" hidden>全螢幕</button></header>
+    <header>
+      <h1>E-Ink Buddy</h1>
+      <button type="button" id="settings-toggle" aria-controls="settings" aria-expanded="false">設定</button>
+    </header>
+    <section id="settings" aria-labelledby="settings-heading" hidden>
+      <div class="settings-title"><h2 id="settings-heading">設定</h2><button type="button" id="settings-close">關閉</button></div>
+      <label>角色更新頻率
+        <select id="interval"><option value="5">5 秒</option><option value="15">15 秒</option><option value="30">30 秒</option><option value="0">靜態</option></select>
+      </label>
+      <label>手動表情測試 <select id="manual-face"></select></label>
+      <label>手動姿勢測試 <select id="manual-pose"></select></label>
+      <label>眨眼停留時間
+        <select id="blink"><option value="500">0.5 秒</option><option value="1000">1 秒</option><option value="1500">1.5 秒</option><option value="2000">2 秒</option><option value="3000">3 秒</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="random"> 隨機行為</label>
+      <label class="check"><input type="checkbox" id="dialogue-enabled"> 貓咪對話</label>
+      <label class="check"><input type="checkbox" id="night"> 夜間睡眠模式</label>
+      <label>睡眠開始 <input type="time" id="night-start" placeholder="23:00"></label>
+      <label>睡眠結束 <input type="time" id="night-end" placeholder="07:00"></label>
+      <div class="settings-actions">
+        <button id="fullscreen" type="button" hidden>全螢幕</button>
+        <button id="reset" type="button">恢復預設設定</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
     <section class="clock" aria-label="裝置日期與時間">
       <div id="date"></div>
-      <time id="time">--:--:--</time>
+      <time id="time">--:--</time>
     </section>
-    <section class="pet" aria-label="電子寵物">
-      <div class="antenna" aria-hidden="true"></div>
-      <div id="robot" class="robot smile" aria-hidden="true">
-        <span class="eye left"></span><span class="eye right"></span><span class="mouth"></span>
-      </div>
-      <p id="expression">微笑</p>
+    <section class="pet" aria-label="桌面黑貓">
+      <button type="button" id="cat" aria-label="和黑貓互動">
+        <svg viewBox="0 0 280 198" aria-hidden="true" focusable="false">
+          <g id="cat-body"></g><g id="cat-face"></g><g id="cat-detail"></g>
+        </svg>
+      </button>
+      <p id="dialogue"></p>
     </section>
-    <section class="quota" aria-labelledby="quota-heading">
-      <h2 id="quota-heading">AI 額度 <span>DEMO</span></h2>
-      <div class="quota-row"><strong>Codex</strong><span>剩餘 72%</span></div>
-      <div class="meter" aria-hidden="true"><i class="codex"></i></div>
-      <div class="quota-row"><strong>Grok</strong><span>剩餘 45%</span></div>
-      <div class="meter" aria-hidden="true"><i class="grok"></i></div>
+    <section class="resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">AI Resource Monitor <span>DEMO</span></h2>
+      <ul id="resources"></ul>
     </section>
-    <fieldset>
-      <legend>刷新模式</legend>
-      <div id="modes">
-        <button type="button" data-mode="5" aria-pressed="true">5 秒</button>
-        <button type="button" data-mode="15" aria-pressed="false">15 秒</button>
-        <button type="button" data-mode="30" aria-pressed="false">30 秒</button>
-        <button type="button" data-mode="0" aria-pressed="false">靜態</button>
-      </div>
-    </fieldset>
-    <p class="foot">V0.1 PoC <span id="notice" role="status"></span></p>
-    <noscript>請啟用 JavaScript 以顯示時間及操作刷新模式。</noscript>
+    <footer aria-label="環境與系統資訊">
+      <div><span>室內溫度</span><strong id="temperature">--</strong></div>
+      <div><span>室內濕度</span><strong id="humidity">--</strong></div>
+      <div><span>網路狀態</span><strong id="network">--</strong></div>
+      <div><span>感測器</span><strong id="sensor">未連接</strong></div>
+      <div><span>版本</span><strong>V0.2</strong></div>
+    </footer>
+    <noscript>請啟用 JavaScript 以使用面板。</noscript>
   </main>
+  <script src="cat-art.js"></script>
+  <script src="cat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
